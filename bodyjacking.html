@@ -62,16 +62,18 @@
     }
 
     .proof-link {
-      display: block;
-      width: 100%;
-      margin: 0 0 20px;
-      padding: 12px;
+      display: inline-block;
+      width: auto;
+      max-width: calc(100% - 24px);
+      margin: 16px auto 20px;
+      padding: 10px 20px;
       box-sizing: border-box;
       text-align: center;
       font-family: 'IPA Mincho', serif;
       font-size: clamp(12px, 3.2vw, 42px);
       line-height: 1.2;
-      color: #fff;
+      color: #ff0000;
+      border: 1px solid #ff0000;
       text-decoration: none;
       white-space: nowrap;
       position: relative;
@@ -81,8 +83,8 @@
     @media (max-width: 600px) {
       .proof-link {
         font-size: 3.2vw;
-        margin-bottom: 12px;
-        padding: 12px 8px;
+        padding: 9px 12px;
+        margin: 12px auto;
       }
     }
   </style>
