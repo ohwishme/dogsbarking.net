@@ -6,7 +6,6 @@
   <title>Bodyjacking Proof of Concept</title>
 
   <style>
-    
     @font-face {
       font-family: 'IPA Mincho';
       src: url('IPAMINCHO REGULAR.TTF') format('truetype');
@@ -22,7 +21,6 @@
       background: #000;
     }
 
-    
     .bg {
       position: fixed;
       inset: 0;
@@ -41,7 +39,6 @@
       will-change: opacity;
     }
 
-    
     .fg {
       position: relative;
       z-index: 1;
@@ -52,7 +49,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       padding: 0;
       margin: 0;
     }
@@ -64,12 +61,11 @@
       display: block;
     }
 
-    
     .proof-link {
       display: block;
       width: 100%;
-      margin-top: 20px;
-      padding: 0 12px;
+      margin: 0 0 20px;
+      padding: 12px;
       box-sizing: border-box;
       text-align: center;
       font-family: 'IPA Mincho', serif;
@@ -82,12 +78,11 @@
       z-index: 2;
     }
 
-  
     @media (max-width: 600px) {
       .proof-link {
         font-size: 3.2vw;
-        margin-top: 12px;
-        padding: 0 8px;
+        margin-bottom: 12px;
+        padding: 12px 8px;
       }
     }
   </style>
@@ -95,25 +90,23 @@
 
 <body>
 
-  
   <div class="bg" aria-hidden="true">
     <video data-key="a" autoplay muted loop playsinline preload="auto" src="video-01.mp4"></video>
     <video data-key="b" autoplay muted loop playsinline preload="auto" src="video-02.mp4"></video>
     <video data-key="c" autoplay muted loop playsinline preload="auto" src="video-03.mp4"></video>
   </div>
 
-  
   <main class="fg">
 
     <section class="panel" data-video="a">
-      <img src="placeholder_body_01.png" alt="">
-
       <a
         class="proof-link"
         href="https://vimeo.com/1251434625"
         target="_blank"
         rel="noopener noreferrer"
       >WATCH THE PROOF OF CONCEPT</a>
+
+      <img src="placeholder_body_01.png" alt="">
     </section>
 
     <section class="panel" data-video="b">
@@ -142,12 +135,10 @@
         const on = (v.dataset.key === activeKey);
         v.style.opacity = on ? 1 : 0;
 
-        
         if (v.paused) v.play().catch(()=>{});
       }
     }
 
-    
     function centeredPanelKey() {
       const vh = window.innerHeight || 1;
       const centerY = vh * 0.5;
@@ -158,7 +149,6 @@
       for (const p of panels) {
         const r = p.getBoundingClientRect();
 
-        
         if (r.bottom <= 0 || r.top >= vh) continue;
 
         const pCenter = r.top + r.height * 0.5;
@@ -177,7 +167,6 @@
       setActive(centeredPanelKey());
     }
 
-    
     let ticking = false;
 
     function onScroll() {
@@ -190,7 +179,6 @@
       });
     }
 
-  
     for (const v of videos) {
       v.play().catch(()=>{});
     }
