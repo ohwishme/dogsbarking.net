@@ -1,270 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- andy@dogsbarking.net -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G5XZPSV0R5"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-G5XZPSV0R5');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-G5XZPSV0R5');
 </script>
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dogs barking - may peace prevail on planet earth</title>
+<style>
+@font-face {
+    font-family: "MyCustomMincho";
+    src: url("IPAMINCHO REGULAR.TTF") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
 
-    <title>dogs barking - may peace prevail on planet earth</title>
+* {
+    box-sizing: border-box;
+}
 
-    <style>
+html,
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+    background: #000;
+}
 
-        @font-face {
-            font-family: "MyCustomMincho";
-            src: url("IPAMINCHO REGULAR.TTF") format("truetype");
-            font-weight: normal;
-            font-style: normal;
-            font-display: swap;
-        }
+body {
+    font-family: "MyCustomMincho", serif;
+}
 
-        * {
-            box-sizing: border-box;
-        }
+.page {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+}
 
-        html,
-        body {
-            margin: 0;
-            width: 100%;
-            min-height: 100%;
-            background: #000;
-        }
+.player {
+    position: relative;
+    width: min(387px, 100%);
+    aspect-ratio: 9 / 16;
+    background-image: url("player_background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    box-shadow: 0 0 0px rgba(255, 255, 255, 0.08);
+}
 
-        body {
-            font-family: "MyCustomMincho", serif;
-        }
+.player-interface {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 337.5px;
+    max-width: 80%;
+    background: rgba(0, 0, 0, 0);
+    color: red;
+    padding: 13.5px;
+    border-radius: 6px;
+    font-family: "MyCustomMincho", serif;
+    text-align: center;
+}
 
-        .page {
-            width: 100%;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            padding: 20px;
-        }
+.song-title {
+    position: relative;
+    top: -25px;
+    text-align: center;
+    font-size: 20.625px;
+    margin-bottom: 13.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: red;
+    font-family: "MyCustomMincho", serif;
+}
 
-        .player {
-            position: relative;
-            width: min(387px, 100%);
-            aspect-ratio: 9 / 16;
-            background-image: url("player_background.png");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            overflow: hidden;
-            box-shadow: 0 0 0px rgba(255, 255, 255, 0.08);
-        }
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18.75px;
+    margin-bottom: 10.8px;
+}
 
-        .player-interface {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: 337.5px;
-            max-width: 80%;
-            background: rgba(0, 0, 0, 0);
-            color: red;
-            padding: 13.5px;
-            border-radius: 6px;
-            font-family: "MyCustomMincho", serif;
-            text-align: center;
-        }
+.control-button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        .song-title {
-            position: relative;
-            top: -25px;
-            text-align: center;
-            font-size: 20.625px;
-            margin-bottom: 13.5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            color: red;
-            font-family: "MyCustomMincho", serif;
-        }
+.control-button img {
+    display: block;
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
 
-        .controls {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 18.75px;
-            margin-bottom: 10.8px;
-        }
+.control-button:hover {
+    background: transparent;
+}
 
-        .control-button {
-            border: none;
-            background: transparent;
-            padding: 0;
-            margin: 0;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+.control-button:active {
+    transform: scale(0.95);
+}
 
-        .control-button img {
-            display: block;
-            width: 35px;
-            height: 35px;
-            object-fit: contain;
-        }
+.playlist {
+    overflow: visible;
+    border-top: 1px solid rgba(255, 0, 0, 0.3);
+    padding-top: 7.2px;
+    width: 100%;
+    text-align: left;
+}
 
-        .control-button:hover {
-            background: transparent;
-        }
+.song {
+    padding: 7.2px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-family: "MyCustomMincho", serif;
+    font-size: 17.5px;
+    color: red;
+    width: 100%;
+    text-align: left;
+}
 
-        .control-button:active {
-            transform: scale(0.95);
-        }
+.song:hover {
+    background: rgba(255, 0, 0, 0.12);
+}
 
-        .playlist {
-            overflow: visible;
-            border-top: 1px solid rgba(255, 0, 0, 0.3);
-            padding-top: 7.2px;
-            width: 100%;
-            text-align: left;
-        }
+.song.active {
+    background: rgba(255, 0, 0, 0.22);
+}
 
-        .song {
-            padding: 7.2px;
-            cursor: pointer;
-            border-radius: 3px;
-            font-family: "MyCustomMincho", serif;
-            font-size: 17.5px;
-            color: red;
-            width: 100%;
-            text-align: left;
-        }
+.content-below-player {
+    width: 75vw;
+    max-width: 75%;
+    margin-top: 30px;
+    text-align: center;
+}
 
-        .song:hover {
-            background: rgba(255, 0, 0, 0.12);
-        }
+.album-info {
+    margin-bottom: 18px;
+    color: red;
+    font-family: "MyCustomMincho", serif;
+    font-size: 13.5px;
+    line-height: 1.5;
+    text-align: center;
+    text-transform: uppercase;
+}
 
-        .song.active {
-            background: rgba(255, 0, 0, 0.22);
-        }
+.custom-gif {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
 
-        .content-below-player {
-            width: 75vw;
-            max-width: 75%;
-            margin-top: 30px;
-            text-align: center;
-        }
+.cd-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+}
 
-        .album-info {
-            margin-bottom: 18px;
-            color: red;
-            font-family: "MyCustomMincho", serif;
-            font-size: 13.5px;
-            line-height: 1.5;
-            text-align: center;
-            text-transform: uppercase;
-        }
+.buy-button {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 9px 28px;
+    border: 1px solid red;
+    background: transparent;
+    color: red;
+    font-family: "MyCustomMincho", serif;
+    font-size: 18px;
+    font-weight: normal;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
 
-        .custom-gif {
-            display: block;
-            width: 100%;
-            height: auto;
-            margin: 0 auto;
-        }
+.contact {
+    margin-top: 35px;
+    padding-bottom: 10px;
+    color: red;
+    font-family: "MyCustomMincho", serif;
+    font-size: 15px;
+    line-height: 1.4;
+    text-align: center;
+}
 
-        .cd-message {
-            margin-top: 18px;
-            color: red;
-            font-family: "MyCustomMincho", serif;
-            font-size: 18px;
-            line-height: 1.4;
-            text-align: center;
-        }
+@media (max-width: 600px) {
+    .page {
+        padding: 10px;
+    }
 
-        .contact {
-            margin-top: 35px;
-            padding-bottom: 10px;
-            color: red;
-            font-family: "MyCustomMincho", serif;
-            font-size: 15px;
-            line-height: 1.4;
-            text-align: center;
-        }
+    .player {
+        width: min(437.4px, calc(100vw - 20px));
+    }
 
-        @media (max-width: 600px) {
+    .player-interface {
+        width: 80.73%;
+        padding: 10.35px;
+    }
 
-            .page {
-                padding: 10px;
-            }
+    .song-title {
+        top: -25px;
+        font-size: 13.8359375px;
+        margin-bottom: 10.35px;
+    }
 
-            .player {
-                width: min(437.4px, calc(100vw - 20px));
-            }
+    .control-button img {
+        width: 28px;
+        height: 28px;
+    }
 
-            .player-interface {
-                width: 80.73%;
-                padding: 10.35px;
-            }
+    .controls {
+        gap: 14.375px;
+        margin-bottom: 8.28px;
+    }
 
-            .song-title {
-                top: -25px;
-                font-size: 13.8359375px;
-                margin-bottom: 10.35px;
-            }
+    .playlist {
+        overflow: visible;
+        padding-top: 8.28px;
+        width: 100%;
+        text-align: left;
+    }
 
-            .control-button img {
-                width: 28px;
-                height: 28px;
-            }
+    .song {
+        padding: 6.21px;
+        font-size: 12.9375px;
+        text-align: left;
+    }
 
-            .controls {
-                gap: 14.375px;
-                margin-bottom: 8.28px;
-            }
+    .content-below-player {
+        width: 90vw;
+        max-width: 90%;
+        margin-top: 20px;
+    }
 
-            .playlist {
-                overflow: visible;
-                padding-top: 8.28px;
-                width: 100%;
-                text-align: left;
-            }
+    .album-info {
+        margin-bottom: 12px;
+        font-size: 10.5px;
+        line-height: 1.5;
+    }
 
-            .song {
-                padding: 6.21px;
-                font-size: 12.9375px;
-                text-align: left;
-            }
+    .buy-button {
+        font-size: 14px;
+        margin-top: 12px;
+        padding: 7px 22px;
+    }
 
-            .content-below-player {
-                width: 90vw;
-                max-width: 90%;
-                margin-top: 20px;
-            }
-
-            .album-info {
-                margin-bottom: 12px;
-                font-size: 10.5px;
-                line-height: 1.5;
-            }
-
-            .cd-message {
-                font-size: 14px;
-                margin-top: 12px;
-            }
-
-            .contact {
-                margin-top: 30px;
-                padding-bottom: 8px;
-                font-size: 10.5px;
-            }
-        }
-
-    </style>
+    .contact {
+        margin-top: 30px;
+        padding-bottom: 8px;
+        font-size: 10.5px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -281,45 +287,21 @@
 
             <div class="controls">
 
-                <button
-                    class="control-button"
-                    id="previousButton"
-                    aria-label="Previous song">
-
-                    <img
-                        src="back.png"
-                        alt="Previous song">
-
+                <button class="control-button" id="previousButton" aria-label="Previous song">
+                    <img src="back.png" alt="Previous song">
                 </button>
 
-                <button
-                    class="control-button"
-                    id="playButton"
-                    aria-label="Play">
-
-                    <img
-                        id="playButtonImage"
-                        src="play.png"
-                        alt="Play">
-
+                <button class="control-button" id="playButton" aria-label="Play">
+                    <img id="playButtonImage" src="play.png" alt="Play">
                 </button>
 
-                <button
-                    class="control-button"
-                    id="nextButton"
-                    aria-label="Next song">
-
-                    <img
-                        src="forward.png"
-                        alt="Next song">
-
+                <button class="control-button" id="nextButton" aria-label="Next song">
+                    <img src="forward.png" alt="Next song">
                 </button>
 
             </div>
 
-            <div
-                class="playlist"
-                id="playlist">
+            <div class="playlist" id="playlist">
             </div>
 
         </div>
@@ -332,16 +314,13 @@
             DOGS BARKING. MAY PEACE PREVAIL ON PLANET EARTH. 2026. ENGINEERED AND PRODUCED BY ROBBY MONCRIEFF. RECORDED AT FUNCASTLE IN SACRAMENTO, CA. WRITTEN BY ZACK BISSELL, ANDY RICHARDSON AND PATRICK SHELLEY. ADDITIONAL VOCALS ON TRACK 5 BY LIZ LILES-BROWN.
         </div>
 
-        <img
-            class="custom-gif"
-            src="cd.gif"
-            alt="">
+        <a class="cd-link" href="https://dogsbarking.bandcamp.com/" target="_blank" rel="noopener noreferrer">
+            <img class="custom-gif" src="cd.gif" alt="Buy the CD on Bandcamp">
+        </a>
 
-        <div class="cd-message">
-            CD ORDERS AVAILABLE SOON
-        </div>
-
-    
+        <a class="buy-button" href="https://dogsbarking.bandcamp.com/" target="_blank" rel="noopener noreferrer">
+            BUY NOW
+        </a>
 
     </div>
 
@@ -350,209 +329,133 @@
 <audio id="audio"></audio>
 
 <script>
+const songs = [
+    {
+        title: "01 FOODS FOR WHITE TEETH",
+        file: "01 Foods For White Teeth.mp3"
+    },
+    {
+        title: "02 CHAMBER",
+        file: "02 Chamber.mp3"
+    },
+    {
+        title: "03 FAMINESTA",
+        file: "03 Faminesta.mp3"
+    },
+    {
+        title: "04 DICE",
+        file: "04 Dice.mp3"
+    },
+    {
+        title: "05 LOTTERY BOY",
+        file: "05 Lottery Boy.mp3"
+    },
+    {
+        title: "06 YET I SMILING THROW MY ￥",
+        file: "06 Yet I Smiling Throw My Yen.mp3"
+    },
+    {
+        title: "07 NORIEGAS",
+        file: "07 Noriegas.mp3"
+    }
+];
 
-    const songs = [
+const audio = document.getElementById("audio");
+const playButton = document.getElementById("playButton");
+const playButtonImage = document.getElementById("playButtonImage");
+const previousButton = document.getElementById("previousButton");
+const nextButton = document.getElementById("nextButton");
+const songTitle = document.getElementById("songTitle");
+const playlist = document.getElementById("playlist");
 
-        {
-            title: "01 FOODS FOR WHITE TEETH",
-            file: "01 Foods For White Teeth.mp3"
-        },
+let currentSong = 0;
 
-        {
-            title: "02 CHAMBER",
-            file: "02 Chamber.mp3"
-        },
+songs.forEach((song, index) => {
+    const item = document.createElement("div");
+    item.classList.add("song");
+    item.textContent = song.title;
 
-        {
-            title: "03 FAMINESTA",
-            file: "03 Faminesta.mp3"
-        },
-
-        {
-            title: "04 DICE",
-            file: "04 Dice.mp3"
-        },
-
-        {
-            title: "05 LOTTERY BOY",
-            file: "05 Lottery Boy.mp3"
-        },
-
-        {
-            title: "06 YET I SMILING THROW MY ￥",
-            file: "06 Yet I Smiling Throw My Yen.mp3"
-        },
-
-        {
-    
-            title: "07 NORIEGAS",
-            file: "07 Noriegas.mp3"
-        }
-
-    ];
-
-    const audio =
-        document.getElementById("audio");
-
-    const playButton =
-        document.getElementById("playButton");
-
-    const playButtonImage =
-        document.getElementById("playButtonImage");
-
-    const previousButton =
-        document.getElementById("previousButton");
-
-    const nextButton =
-        document.getElementById("nextButton");
-
-    const songTitle =
-        document.getElementById("songTitle");
-
-    const playlist =
-        document.getElementById("playlist");
-
-    let currentSong = 0;
-
-    songs.forEach((song, index) => {
-
-        const item =
-            document.createElement("div");
-
-        item.classList.add("song");
-
-        item.textContent =
-            song.title;
-
-        item.addEventListener("click", () => {
-
-            loadSong(index);
-            playSong();
-
-        });
-
-        playlist.appendChild(item);
-
+    item.addEventListener("click", () => {
+        loadSong(index);
+        playSong();
     });
 
-    function loadSong(index) {
+    playlist.appendChild(item);
+});
 
-        currentSong = index;
+function loadSong(index) {
+    currentSong = index;
+    audio.src = songs[currentSong].file;
+    songTitle.textContent = songs[currentSong].title;
+    updatePlaylist();
+}
 
-        audio.src =
-            songs[currentSong].file;
+function playSong() {
+    audio.play();
+    playButtonImage.src = "pause.png";
+    playButtonImage.alt = "Pause";
+}
 
-        songTitle.textContent =
-            songs[currentSong].title;
+function pauseSong() {
+    audio.pause();
+    playButtonImage.src = "play.png";
+    playButtonImage.alt = "Play";
+}
 
-        updatePlaylist();
+playButton.addEventListener("click", () => {
+    if (audio.paused) {
+        playSong();
+    } else {
+        pauseSong();
+    }
+});
 
+previousButton.addEventListener("click", () => {
+    currentSong--;
+
+    if (currentSong < 0) {
+        currentSong = songs.length - 1;
     }
 
-    function playSong() {
+    loadSong(currentSong);
+    playSong();
+});
 
-        audio.play();
+nextButton.addEventListener("click", () => {
+    currentSong++;
 
-        playButtonImage.src = "pause.png";
-        playButtonImage.alt = "Pause";
-
+    if (currentSong >= songs.length) {
+        currentSong = 0;
     }
 
-    function pauseSong() {
+    loadSong(currentSong);
+    playSong();
+});
 
-        audio.pause();
+audio.addEventListener("ended", () => {
+    currentSong++;
 
-        playButtonImage.src = "play.png";
-        playButtonImage.alt = "Play";
-
+    if (currentSong >= songs.length) {
+        currentSong = 0;
     }
 
-    playButton.addEventListener("click", () => {
+    loadSong(currentSong);
+    playSong();
+});
 
-        if (audio.paused) {
+function updatePlaylist() {
+    const items = document.querySelectorAll(".song");
 
-            playSong();
-
+    items.forEach((item, index) => {
+        if (index === currentSong) {
+            item.classList.add("active");
         } else {
-
-            pauseSong();
-
+            item.classList.remove("active");
         }
-
     });
+}
 
-    previousButton.addEventListener("click", () => {
-
-        currentSong--;
-
-        if (currentSong < 0) {
-
-            currentSong =
-                songs.length - 1;
-
-        }
-
-        loadSong(currentSong);
-
-        playSong();
-
-    });
-
-    nextButton.addEventListener("click", () => {
-
-        currentSong++;
-
-        if (currentSong >= songs.length) {
-
-            currentSong = 0;
-
-        }
-
-        loadSong(currentSong);
-
-        playSong();
-
-    });
-
-    audio.addEventListener("ended", () => {
-
-        currentSong++;
-
-        if (currentSong >= songs.length) {
-
-            currentSong = 0;
-
-        }
-
-        loadSong(currentSong);
-
-        playSong();
-
-    });
-
-    function updatePlaylist() {
-
-        const items =
-            document.querySelectorAll(".song");
-
-        items.forEach((item, index) => {
-
-            if (index === currentSong) {
-
-                item.classList.add("active");
-
-            } else {
-
-                item.classList.remove("active");
-
-            }
-
-        });
-
-    }
-
-    loadSong(0);
-
+loadSong(0);
 </script>
 
 </body>
